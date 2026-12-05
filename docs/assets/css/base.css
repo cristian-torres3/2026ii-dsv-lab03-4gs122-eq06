@@ -376,3 +376,9 @@ footer :focus-visible {
 /* ---------------------------------------------------------------------
    10. Preferencias del usuario
    --------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+   html {
+      scroll-behavior: smooth;
+   }
+}
