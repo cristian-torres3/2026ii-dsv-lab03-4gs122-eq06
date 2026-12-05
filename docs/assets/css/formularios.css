@@ -113,14 +113,53 @@
    }
 
 /* ---------------------------------------------------------------------
-   4. Grupo de ejemplares
-      Grid de dos columnas (botón | etiqueta): en el teléfono, un
-      ejemplar por línea; desde 48em, los tres en fila. Así el botón
-      nunca se separa de su etiqueta. accent-color da el color del sitio
-      sin redibujar los controles. El e.1 deshabilitado se ve tachado y
-      su explicación (aria-describedby) sigue a la vista.
-   --------------------------------------------------------------------- */
+   4. Grupo de ejemplares y botones de opción
 
+      El fieldset anidado utiliza dos columnas para mantener cada botón
+      de opción junto a su etiqueta.
+
+      En teléfonos se muestra un ejemplar por línea. Desde 48em se
+      distribuyen los tres ejemplares horizontalmente.
+
+      accent-color aplica el color primario del sitio sin modificar
+      el diseño original de los controles del navegador.
+
+      El ejemplar e.1 está deshabilitado, por lo que su etiqueta se
+      muestra tachada para indicar visualmente que no está disponible.
+   --------------------------------------------------------------------- */
+   /* Organiza cada botón de opción junto a su etiqueta. */
+   form > fieldset > fieldset {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--e2);
+   }
+
+   /* Los botones de opción tienen un tamaño de 24px y el color del sitio. */
+   form > fieldset > fieldset > input[type="radio"] {
+      width: 1.5rem;
+      height: 1.5rem;
+      margin: 0;
+      accent-color: var(--primario);
+      align-self: center;
+   }
+
+   /* La explicación del ejemplar deshabilitado ocupa todo el ancho del grupo. */
+   form > fieldset > fieldset > p[id^="ayuda"] {
+      grid-column: 1 / -1;
+   }
+
+   /* Identifica el ejemplar deshabilitado mediante texto tachado. */
+   form > fieldset > fieldset > input:disabled + label {
+      color: var(--texto-suave);
+      text-decoration: line-through;
+   }
+
+   /* En pantallas grandes, los tres ejemplares se muestran en una sola fila. */
+   @media (width >= 48em) {
+
+      form > fieldset > fieldset {
+         grid-template-columns: repeat(3, auto minmax(0, 1fr));
+      }
+   }
 
 /* ---------------------------------------------------------------------
    5. Casillas de las condiciones
