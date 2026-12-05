@@ -1,24 +1,25 @@
 <!DOCTYPE html>
 <html lang="es">
-    
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self';
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self';
         img-src 'self';
         style-src 'self';
         base-uri 'self';
         form-action 'self'">
-    <meta name="description"
-          content="Solicita el préstamo a domicilio de libros de la 
+    <meta name="description" content="Solicita el préstamo a domicilio de libros de la 
           biblioteca universitaria de manera sencilla y accesible.">
     <meta name="author" content="Equipo 06, Grupo 4GS122">
 
     <title>Préstamo | Biblioteca Universitaria</title>
 
     <link rel="icon" href="assets/img/logo-biblioteca.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="assets/css/biblioteca-base.css">
+    <!-- Hojas del Laboratorio 3: una por integrante, en este orden -->
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/tablas.css">
+    <link rel="stylesheet" href="assets/css/formularios.css">
 </head>
 
 <body>
@@ -37,7 +38,7 @@
             Luis Diaz &middot; 4GS122-10<br>
             Keneth Hernandez &middot; 4GS122-12<br>
             Cristian Torres &middot; 4GS122-17
-        </p> 
+        </p>
     </header>
 
     <nav aria-label="Navegación del sitio">
@@ -46,38 +47,36 @@
         <ul>
             <li><a href="index.html">Préstamo a domicilio</a></li>
             <li><a href="catalogo.html">Catálogo y préstamos</a></li>
-            <li><a href="prestamo.html">Solicitar un préstamo</a></li>
+            <li><a href="prestamo.html" aria-current="page">Solicitar un préstamo</a></li>
         </ul>
     </nav>
 
     <main id="contenido">
-        <form action="/api/prestamos" method="post" enctype="multipart/form-data"
-            name="solicitud-prestamo" autocomplete="on">
+        <form action="/api/prestamos" method="post" enctype="multipart/form-data" name="solicitud-prestamo"
+            autocomplete="on">
 
             <fieldset>
                 <legend>Datos del usuario</legend>
 
                 <label for="nombre">Nombre completo *</label>
-                <input id="nombre" name="nombre" type="text" autocomplete="on"
-                    minlength="5" maxlength="60" aria-describedby="ayuda-nombre" required>
+                <input id="nombre" name="nombre" type="text" autocomplete="on" minlength="5" maxlength="60"
+                    aria-describedby="ayuda-nombre" required>
                 <p id="ayuda-nombre">
-                    Ingrese sus dos nombres y sus dos apellidos. 
+                    Ingrese sus dos nombres y sus dos apellidos.
                     Ejemplo: María Fernanda González Rodríguez.
                 </p>
 
                 <label for="codigo">Código del usuario *</label>
-                <input id="codigo" name="codigo" type="text"
-                    pattern="[0-9]{8}"
-                    title="El código debe contener exactamente 8 dígitos numéricos."
-                    inputmode="numeric" aria-describedby="ayuda-codigo" required>
+                <input id="codigo" name="codigo" type="text" pattern="[0-9]{8}"
+                    title="El código debe contener exactamente 8 dígitos numéricos." inputmode="numeric"
+                    aria-describedby="ayuda-codigo" required>
                 <p id="ayuda-codigo">
                     Ingrese su código universitario de 8 dígitos, sin espacios ni letras.
                     Ejemplo: 12345678.
                 </p>
 
                 <label for="correo">Correo institucional *</label>
-                <input id="correo" name="correo" type="email"
-                    pattern="[a-zA-Z0-9._%+-]+@utp\.ac\.pa"
+                <input id="correo" name="correo" type="email" pattern="[a-zA-Z0-9._%+-]+@utp\.ac\.pa"
                     aria-describedby="ayuda-correo" required>
                 <p id="ayuda-correo">
                     Ingrese su correo institucional válido.
@@ -89,8 +88,8 @@
                 <legend>El libro</legend>
 
                 <label for="titulo">Título del libro *</label>
-                <input id="titulo" name="titulo" type="text" list="titulos-libros"
-                    aria-describedby="ayuda-titulo" required>
+                <input id="titulo" name="titulo" type="text" list="titulos-libros" aria-describedby="ayuda-titulo"
+                    required>
                 <datalist id="titulos-libros">
                     <option value="Clean Code">
                     <option value="Eloquent JavaScript">
@@ -106,8 +105,7 @@
                 <fieldset>
                     <legend>Ejemplar *</legend>
 
-                    <input id="ej-1" name="ejemplar" type="radio" value="e1"
-                        disabled aria-describedby="ayuda-ej-1">
+                    <input id="ej-1" name="ejemplar" type="radio" value="e1" disabled aria-describedby="ayuda-ej-1">
                     <label for="ej-1">e.1</label>
 
                     <input id="ej-2" name="ejemplar" type="radio" value="e2" required>
@@ -153,7 +151,7 @@
             <button type="reset">Borrar el formulario</button>
         </form>
     </main>
-    
+
     <footer>
         <address>
             <strong>Biblioteca Universitaria</strong><br>
@@ -170,10 +168,11 @@
 
         <p>
             <small>
-                Proyecto académico del curso Desarrollo de Software V, Universidad Tecnológica de Panamá, 
+                Proyecto académico del curso Desarrollo de Software V, Universidad Tecnológica de Panamá,
                 Centro Regional de Veraguas. El catálogo, los préstamos y los datos de contacto son ficticios.
             </small>
         </p>
     </footer>
 </body>
+
 </html>
