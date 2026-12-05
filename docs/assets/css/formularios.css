@@ -220,5 +220,35 @@
 
 /* ---------------------------------------------------------------------
    7. Botones
+      Los botones tienen una altura mínima de 44px y utilizan las
+      variables del sitio para mantener una apariencia coherente.
+      El botón de envío tiene fondo primario y texto con el color
+      de fondo de la página. El botón de borrar conserva el fondo
+      transparente y utiliza únicamente el borde y el texto primario.
    --------------------------------------------------------------------- */
+   /* Estilos compartidos para ambos botones. */
+   form > button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      margin: var(--e2) var(--e2) 0 0;
+      padding: var(--e2) var(--e3);
+      border: 2px solid var(--primario);
+      border-radius: var(--radio);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+   }
 
+   /* El botón de envío utiliza el color primario como fondo. */
+   form > button[type="submit"] {
+      background-color: var(--primario);
+      color: var(--fondo);
+   }
+
+   /* El botón de borrar conserva el fondo transparente y el borde primario. */
+   form > button[type="reset"] {
+      background-color: transparent;
+      color: var(--primario);
+   }
