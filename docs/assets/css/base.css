@@ -23,6 +23,51 @@
       --tinta 13.3:1 · --primario 7.6:1 · --texto-suave 5.9:1.
    --------------------------------------------------------------------- */
 
+:root {
+   color-scheme: light dark;
+
+   /* Colores (modo claro) */
+   --fondo: #FAF7F0;
+   --superficie: #FFFFFF;
+   --tinta: #1F2A44;
+   --texto-suave: #5B6070;
+   --primario: #8C2F39;
+   --acento: #C9A227;
+   --error: #B42318;
+   --fila: #F4F0E6;
+   --borde: #D9D3C4;
+   --borde-campo: #6B7080;
+   --cabecera: #1F2A44;
+   --cabecera-texto: #F4F1EA;
+
+   /* Fuentes */
+   --fuente-texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+   --fuente-titulos: "Lora", Georgia, serif;
+
+   /* Escala de espaciado y radio */
+   --e1: 0.25rem;
+   --e2: 0.5rem;
+   --e3: 1rem;
+   --e4: 1.5rem;
+   --e5: 2.5rem;
+   --radio: 0.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+   :root {
+      --fondo: #171C27;
+      --superficie: #222A3A;
+      --tinta: #E8E6E1;
+      --texto-suave: #AAB0BD;
+      --primario: #F0A7AE;
+      --error: #FF8A80;
+      --fila: #1B2230;
+      --borde: #323B50;
+      --borde-campo: #8A93A8;
+      --cabecera: #0E1320;
+      --cabecera-texto: #E8E6E1;
+   }
+}
 
 /* ---------------------------------------------------------------------
    2. Fuente de los títulos
@@ -75,4 +120,3 @@
 /* ---------------------------------------------------------------------
    10. Preferencias del usuario
    --------------------------------------------------------------------- */
-
