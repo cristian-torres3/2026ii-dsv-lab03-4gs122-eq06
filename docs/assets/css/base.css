@@ -119,7 +119,27 @@ svg {
 /* ---------------------------------------------------------------------
    4. Enlace para saltar al contenido y foco visible
    --------------------------------------------------------------------- */
+body>a[href="#contenido"] {
+   position: absolute;
+   left: var(--e3);
+   top: var(--e2);
+   z-index: 10;
+   padding: var(--e2) var(--e3);
+   background-color: var(--primario);
+   color: var(--fondo);
+   font-weight: 700;
+   border-radius: var(--radio);
+   transform: translateY(-200%);
+}
 
+body>a[href="#contenido"]:focus {
+   transform: translateY(0);
+}
+
+:focus-visible {
+   outline: 3px solid var(--primario);
+   outline-offset: 3px;
+}
 
 /* ---------------------------------------------------------------------
    5. Cabecera
