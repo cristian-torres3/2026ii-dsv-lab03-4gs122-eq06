@@ -79,11 +79,38 @@
    }
 
 /* ---------------------------------------------------------------------
-   3. Dos columnas desde 48em
-      Etiquetas en la primera columna; campos y ayudas en la segunda.
-      El grupo de ejemplares y las casillas ocupan la fila completa.
+   3. Distribución en dos columnas desde 48em
+      Cuando la pantalla alcanza 48em, cada grupo principal utiliza
+      dos columnas: una de 13rem para las etiquetas y otra flexible
+      para los campos y sus ayudas. Los grupos anidados ocupan ambas 
+      columnas para conservar su propia distribución sin interferir 
+      con la cuadrícula principal.
    --------------------------------------------------------------------- */
+   @media (width >= 48em) {
+      
+      /* Establece las dos columnas de los grupos principales. */
+      form > fieldset {
+         grid-template-columns: 13rem minmax(0, 1fr);
+         column-gap: var(--e3);
+      }
 
+      /* Las etiquetas de los campos se colocan en la primera columna. */
+      form > fieldset > label {
+         grid-column: 1;
+      }
+
+      /* Los campos y las ayudas se colocan en la segunda columna. */
+      form > fieldset > input:not([type="radio"]):not([type="checkbox"]),
+      form > fieldset > textarea,
+      form > fieldset > p[id^="ayuda"] {
+         grid-column: 2;
+      }
+
+      /* Los grupos de ejemplares ocupan el ancho completo del formulario. */
+      form > fieldset > fieldset {
+         grid-column: 1 / -1;
+      }
+   }
 
 /* ---------------------------------------------------------------------
    4. Grupo de ejemplares
