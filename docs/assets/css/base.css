@@ -86,6 +86,35 @@
    3. Base del documento
    --------------------------------------------------------------------- */
 
+*,
+*::before,
+*::after {
+   box-sizing: border-box;
+}
+
+body {
+   margin: 0;
+   background-color: var(--fondo);
+   color: var(--tinta);
+   font-family: var(--fuente-texto);
+   line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+   font-family: var(--fuente-titulos);
+   line-height: 1.2;
+}
+
+h2 {
+   font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.9rem);
+}
+
+img,
+svg {
+   max-width: 100%;
+}
 
 /* ---------------------------------------------------------------------
    4. Enlace para saltar al contenido y foco visible
