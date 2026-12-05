@@ -207,12 +207,16 @@
    }
 
 /* ---------------------------------------------------------------------
-   6. Estados
-      :user-invalid solo se activa después de que el usuario toca el
-      campo o intenta enviar: no marca en rojo un formulario recién
-      abierto. El borde más grueso no depende solo del color.
+   6. Estados de validación
+      :user-invalid permite marcar los campos que no cumplen las reglas de validación 
+      después de que el usuario interactúa con ellos o intenta enviar el formulario. 
+      Se utiliza un borde de 2px con el color --error para que el estado de error 
+      también se distinga mediante el grosor del borde.
    --------------------------------------------------------------------- */
-
+   form > fieldset > input:not([type="radio"]):not([type="checkbox"]):user-invalid,
+   form > fieldset > textarea:user-invalid {
+      border: 2px solid var(--error);
+   }
 
 /* ---------------------------------------------------------------------
    7. Botones
