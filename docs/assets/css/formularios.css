@@ -53,8 +53,30 @@
 
 /* ---------------------------------------------------------------------
    2. Campos de texto, fecha y área de texto
+      Los campos ocupan el ancho disponible, con un máximo de 40rem para
+      evitar que se extiendan demasiado en pantallas grandes.
+      Se establece una altura mínima de 44px para facilitar su interacción.
+      El borde utiliza --borde-campo, definido en base.css para ofrecer
+      un contraste adecuado sobre el fondo de los campos.
    --------------------------------------------------------------------- */
+   form > fieldset > input:not([type="radio"]):not([type="checkbox"]),
+   form > fieldset > textarea {
+      width: 100%;
+      max-width: 40rem;
+      min-height: 44px;
+      padding: var(--e2);
+      border: 1px solid var(--borde-campo);
+      border-radius: var(--radio);
+      background-color: var(--superficie);
+      color: var(--tinta);
+      font: inherit;
+   }
 
+   /* El área de observaciones tiene una altura mayor y solo permite redimensionarse verticalmente. */
+   form > fieldset > textarea {
+      min-height: 8rem;
+      resize: vertical;
+   }
 
 /* ---------------------------------------------------------------------
    3. Dos columnas desde 48em
