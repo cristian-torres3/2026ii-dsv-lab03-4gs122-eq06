@@ -163,10 +163,48 @@
 
 /* ---------------------------------------------------------------------
    5. Casillas de las condiciones
-      La casilla y su etiqueta, lado a lado aunque el texto ocupe varias
-      líneas.
+      Las casillas y sus etiquetas son elementos hermanos directos
+      dentro del fieldset, por lo que se utiliza :has() para identificar
+      el grupo que contiene los controles de tipo checkbox. Se establece 
+      una columna pequeña para la casilla y otra flexible para el texto. 
+      Así, las etiquetas pueden ocupar varias líneas sin separarse de sus 
+      respectivas casillas.
    --------------------------------------------------------------------- */
+   /* Identifica el grupo de condiciones y establece sus dos columnas. */
+   form > fieldset:has(> input[type="checkbox"]) {
+      grid-template-columns: 1.5rem minmax(0, 1fr);
+      column-gap: var(--e2);
+      align-items: start;
+   }
 
+   /* Las casillas se ubican en la primera columna y miden 24px. */
+   form > fieldset:has(> input[type="checkbox"]) > input[type="checkbox"] {
+      grid-column: 1;
+      width: 1.5rem;
+      height: 1.5rem;
+      margin: 0;
+      accent-color: var(--primario);
+   }
+
+   /* Las etiquetas de aceptación se ubican junto a sus respectivas casillas. */
+   form > fieldset:has(> input[type="checkbox"]) > input[type="checkbox"] + label {
+      grid-column: 2;
+   }
+
+   /* La etiqueta de observaciones ocupa ambas columnas. */
+   form > fieldset:has(> input[type="checkbox"]) > label[for="observaciones"] {
+      grid-column: 1 / -1;
+   }
+
+   /* El área de observaciones ocupa todo el ancho del grupo. */
+   form > fieldset:has(> input[type="checkbox"]) > textarea {
+      grid-column: 1 / -1;
+   }
+
+   /* La explicación de observaciones también ocupa todo el ancho. */
+   form > fieldset:has(> input[type="checkbox"]) > p[id="ayuda-observaciones"] {
+      grid-column: 1 / -1;
+   }
 
 /* ---------------------------------------------------------------------
    6. Estados
