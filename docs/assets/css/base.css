@@ -147,12 +147,56 @@ body>a[href="#contenido"]:focus {
       los datos del equipo debajo; en pantallas anchas, todo en fila.
    --------------------------------------------------------------------- */
 
+header {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: var(--e3);
+   padding: var(--e3);
+   background-color: var(--cabecera);
+   color: var(--cabecera-texto);
+}
+
+header hgroup {
+   flex: 1 1 14rem;
+}
+
+header h1 {
+   margin: 0;
+   font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2rem);
+}
+
+header hgroup p {
+   margin: var(--e1) 0 0;
+   color: var(--acento);
+   font-weight: 700;
+}
+
+header>p {
+   flex: 1 1 100%;
+   margin: 0;
+   padding-left: var(--e3);
+   border-left: 3px solid var(--acento);
+   font-size: 0.875rem;
+   line-height: 1.5;
+}
+
+@media (width >=48em) {
+   header {
+      padding: var(--e3) var(--e4);
+   }
+
+   header>p {
+      flex: 0 0 auto;
+      margin-left: auto;
+   }
+}
 
 /* ---------------------------------------------------------------------
-   6. Menú del sitio
-      Las opciones en fila con gap; la página actual se marca con
-      aria-current="page", que además la anuncia el lector de pantalla.
-   --------------------------------------------------------------------- */
+6. Menú del sitio
+Las opciones en fila con gap; la página actual se marca con
+aria-current="page", que además la anuncia el lector de pantalla.
+--------------------------------------------------------------------- */
 
 
 /* ---------------------------------------------------------------------
