@@ -14,10 +14,42 @@
 
 /* ---------------------------------------------------------------------
    1. Grupos de campos
-      Cada fieldset es una tarjeta y una cuadrícula de una columna; gap
-      separa los controles sin márgenes en cada uno.
+      Cada fieldset funciona como una tarjeta independiente y utiliza
+      Grid para organizar sus elementos en una sola columna.
+      gap mantiene una separación uniforme entre los controles, mientras
+      que padding evita que el contenido quede pegado a los bordes.
    --------------------------------------------------------------------- */
+   form fieldset {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--e3);
+      margin: 0;
+      padding: var(--e3);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      background-color: var(--superficie);
+      min-width: 0;
+   }
 
+   /* Separa las tres tarjetas principales del formulario. */
+   form > fieldset {
+      margin-bottom: var(--e3);
+   }
+
+   /* Las leyendas utilizan la fuente de los títulos para identificar cada grupo. */
+   form legend {
+      font-family: var(--fuente-titulos);
+      font-weight: 700;
+      color: var(--tinta);
+      padding-inline: var(--e2);
+   }
+
+   /* Las ayudas se muestran con un tono suave para diferenciarlas del contenido principal. */
+   form p[id^="ayuda"] {
+      margin: 0;
+      color: var(--texto-suave);
+      font-size: 0.9rem;
+   }
 
 /* ---------------------------------------------------------------------
    2. Campos de texto, fecha y área de texto
