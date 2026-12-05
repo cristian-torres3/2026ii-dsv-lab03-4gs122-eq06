@@ -344,6 +344,34 @@ aside p {
    9. Pie
    --------------------------------------------------------------------- */
 
+footer {
+   margin-top: var(--e5);
+   padding: var(--e4) var(--e3);
+   background-color: var(--cabecera);
+   color: var(--cabecera-texto);
+   font-size: 0.875rem;
+}
+
+footer p,
+footer address {
+   max-width: 65ch;
+   margin: 0 0 var(--e3);
+   font-style: normal;
+}
+
+footer a {
+   color: var(--cabecera-texto);
+}
+
+footer a[href="#inicio"] {
+   display: inline-block;
+   min-height: 24px;
+   padding-block: var(--e1);
+}
+
+footer :focus-visible {
+   outline-color: var(--acento);
+}
 
 /* ---------------------------------------------------------------------
    10. Preferencias del usuario
