@@ -127,4 +127,13 @@ td.limite {
 /* ---------------------------------------------------------------------
    6. Pie de la tabla
    --------------------------------------------------------------------- */
+tfoot {
+  font-weight: 700;
+}
 
+tfoot th,
+tfoot td {
+  border-top: 2px solid var(--borde-tabla);
+  border-bottom: 0;
+  background-color: var(--superficie);
+}
