@@ -16,7 +16,17 @@
       horizontal y la página no. Como recibe el foco con Tab, su foco
       debe verse (el de base.css ya lo cubre).
    --------------------------------------------------------------------- */
+div[role="region"] {
+  /* Tokens locales derivados de las variables de base.css */
+  --borde-tabla: color-mix(in srgb, var(--tinta) 30%, var(--superficie));
+  --fila-alterna: var(--fila, color-mix(in srgb, var(--primario) 7%, var(--superficie)));
 
+  overflow-x: auto;
+  max-width: 100%;
+  background-color: var(--superficie);
+  border: 1px solid var(--borde-tabla);
+  border-radius: var(--radio, 0.5rem);
+}
 
 /* ---------------------------------------------------------------------
    2. Tabla, título y celdas
