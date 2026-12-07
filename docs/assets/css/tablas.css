@@ -31,7 +31,26 @@ div[role="region"] {
 /* ---------------------------------------------------------------------
    2. Tabla, título y celdas
    --------------------------------------------------------------------- */
+table {
+  width: 100%;
+  min-width: 42rem;
+  border-collapse: collapse;
+}
 
+caption {
+  padding: 0.75rem 1rem;
+  font-family: var(--fuente-titulos, "Lora", Georgia, serif);
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid var(--borde-tabla);
+  text-align: left;
+}
 
 /* ---------------------------------------------------------------------
    3. Encabezados de dos niveles y filas alternas
