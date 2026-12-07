@@ -78,7 +78,17 @@ tbody tr:nth-child(even) {
       se queda a la vista (position: sticky dentro del contenedor). Necesita
       fondo opaco para tapar las celdas que pasan por debajo.
    --------------------------------------------------------------------- */
+tbody th[scope="row"] {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background-color: var(--superficie);
+  box-shadow: 1px 0 0 var(--borde-tabla);
+}
 
+tbody tr:nth-child(even) th[scope="row"] {
+  background-color: var(--fila-alterna);
+}
 
 /* ---------------------------------------------------------------------
    5. Números y estados
