@@ -57,7 +57,20 @@ td {
       thead con el color de la cabecera del sitio; el encabezado común
       (scope="colgroup") se centra sobre sus dos columnas.
    --------------------------------------------------------------------- */
+thead th {
+  background-color: var(--cabecera, var(--tinta));
+  color: var(--cabecera-texto, var(--fondo));
+  font-weight: 700;
+  vertical-align: bottom;
+}
 
+thead th[scope="colgroup"] {
+  text-align: center;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--fila-alterna);
+}
 
 /* ---------------------------------------------------------------------
    4. Columna de títulos fija al desplazarse
